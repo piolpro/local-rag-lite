@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-rag-lite"
+version = "0.1.0"
+description = "Private local document retrieval with zero-dependency TF-IDF, transparent chunks and source citations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+local-rag-lite = "local_rag_lite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
