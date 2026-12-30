@@ -14,6 +14,8 @@ def main(argv=None):
     query.add_argument("--chunk-size", type=int, default=900)
     query.add_argument("--overlap", type=int, default=150)
     args = parser.parse_args(argv)
+    if not 0 <= args.overlap < args.chunk_size:
+        parser.error("--overlap must be nonnegative and smaller than --chunk-size")
     index = TfIdfIndex()
     index.add_documents(args.root, args.chunk_size, args.overlap)
     print(json.dumps(index.search(args.question, args.limit), indent=2))
