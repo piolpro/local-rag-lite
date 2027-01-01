@@ -12,8 +12,8 @@ def tokenize(text):
 
 
 def chunk_text(text, size=900, overlap=150):
-    if size <= 0 or overlap >= size:
-        raise ValueError("size must be positive and overlap smaller than size")
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("size must be positive and overlap must be between zero and size - 1")
     chunks = []
     start = 0
     while start < len(text):
